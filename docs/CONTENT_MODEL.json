@@ -1,0 +1,255 @@
+{
+  "service": {
+    "name": "DonWorry",
+    "locale": "ko-KR",
+    "tiers": [
+      {
+        "id": "free",
+        "label": "Free",
+        "description": "일부 꿀팁 콘텐츠와 제한된 계산기 사용이 가능한 무료 플랜"
+      },
+      {
+        "id": "plus",
+        "label": "Plus",
+        "description": "전체 꿀팁 라이브러리와 확장 계산기 사용, 저장 기능이 가능한 유료 플랜"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "spending",
+      "name": "지출관리",
+      "description": "월급 흐름을 파악하고 생활비를 관리하는 기초 콘텐츠"
+    },
+    {
+      "id": "saving-goals",
+      "name": "목표저축",
+      "description": "목표 금액과 기간을 기준으로 저축 계획을 세우는 콘텐츠"
+    },
+    {
+      "id": "debt-basics",
+      "name": "대출기초",
+      "description": "대출 용어, 상환 구조, 월 상환 부담 이해를 돕는 콘텐츠"
+    },
+    {
+      "id": "money-habits",
+      "name": "돈 습관",
+      "description": "작은 습관을 통해 지출과 저축을 개선하는 콘텐츠"
+    },
+    {
+      "id": "finance-basics",
+      "name": "생활 재무 기초",
+      "description": "재무 초보가 알아야 할 기본 개념과 생활형 금융 상식"
+    }
+  ],
+  "tips": [
+    {
+      "id": "tip-001",
+      "slug": "split-paycheck-in-10-minutes",
+      "title": "월급 들어오면 10분 안에 예산 나누는 법",
+      "summary": "고정비와 생활비, 저축을 먼저 나누면 한 달 돈 흐름이 쉬워진다.",
+      "categoryId": "spending",
+      "tier": "free",
+      "estimatedReadMinutes": 4,
+      "relatedCalculatorIds": ["calc-monthly-budget"],
+      "template": {
+        "whoItsFor": "월말마다 왜 돈이 부족한지 헷갈리는 초보자",
+        "keyPoints": [
+          "고정비를 먼저 확인한다.",
+          "생활비 한도를 정한다.",
+          "저축을 남는 돈이 아니라 우선 항목으로 둔다."
+        ],
+        "actions": [
+          "이번 달 자동이체 목록을 적는다.",
+          "생활비 카테고리를 5개 이내로 정한다."
+        ],
+        "caution": "권장 비율은 개인 상황에 따라 달라질 수 있다."
+      }
+    },
+    {
+      "id": "tip-002",
+      "slug": "make-a-small-saving-goal-stick",
+      "title": "작은 저축 목표를 끝까지 지키는 방법",
+      "summary": "크고 막연한 목표보다 짧고 구체적인 목표가 저축 지속에 유리하다.",
+      "categoryId": "saving-goals",
+      "tier": "plus",
+      "estimatedReadMinutes": 5,
+      "relatedCalculatorIds": ["calc-savings-goal"],
+      "template": {
+        "whoItsFor": "저축을 시작해도 자주 포기하는 사용자",
+        "keyPoints": [
+          "목표 금액보다 목표 기간을 먼저 정한다.",
+          "자동이체일을 월급일 직후로 맞춘다.",
+          "중간 점검 기준을 만들어 성취감을 유지한다."
+        ],
+        "actions": [
+          "3개월 목표를 먼저 세운다.",
+          "월 저축 가능 금액을 계산기에 넣어본다."
+        ],
+        "caution": "목표를 너무 높게 잡으면 지속 가능성이 떨어질 수 있다."
+      }
+    },
+    {
+      "id": "tip-003",
+      "slug": "understand-loan-payment-before-borrowing",
+      "title": "대출 받기 전 꼭 알아야 할 월 상환 부담",
+      "summary": "대출은 총액보다 매달 감당 가능한 상환액을 먼저 봐야 한다.",
+      "categoryId": "debt-basics",
+      "tier": "free",
+      "estimatedReadMinutes": 6,
+      "relatedCalculatorIds": ["calc-loan-payment"],
+      "template": {
+        "whoItsFor": "대출 용어와 상환 방식이 낯선 사용자",
+        "keyPoints": [
+          "금리와 기간에 따라 월 부담이 크게 달라진다.",
+          "상환 방식 차이를 먼저 이해해야 한다.",
+          "고정비와 함께 봐야 실제 부담을 알 수 있다."
+        ],
+        "actions": [
+          "현재 고정비와 예상 상환액을 함께 적어본다.",
+          "여유자금 없이 대출을 늘리지 않도록 점검한다."
+        ],
+        "caution": "실제 상품 조건은 금융기관 안내를 반드시 확인해야 한다."
+      }
+    },
+    {
+      "id": "tip-004",
+      "slug": "build-emergency-fund-step-by-step",
+      "title": "비상금은 얼마가 적당할까? 초보자를 위한 기준",
+      "summary": "월 필수지출을 기준으로 비상금 목표를 정하면 불안이 줄어든다.",
+      "categoryId": "finance-basics",
+      "tier": "plus",
+      "estimatedReadMinutes": 4,
+      "relatedCalculatorIds": ["calc-emergency-fund"],
+      "template": {
+        "whoItsFor": "갑작스러운 지출이 생길 때마다 흔들리는 사용자",
+        "keyPoints": [
+          "비상금은 투자 목적이 아니라 안전장치다.",
+          "필수지출 기준으로 목표를 잡는 것이 현실적이다.",
+          "소액부터 나눠 모아도 충분히 시작할 수 있다."
+        ],
+        "actions": [
+          "월 필수지출 합계를 계산한다.",
+          "우선 1개월치 목표부터 설정한다."
+        ],
+        "caution": "가구 상황과 고용 형태에 따라 적정 비상금은 달라진다."
+      }
+    },
+    {
+      "id": "tip-005",
+      "slug": "turn-small-cutbacks-into-visible-progress",
+      "title": "작은 절약을 눈에 보이는 변화로 만드는 법",
+      "summary": "무조건 아끼기보다 반복 지출 하나를 줄여 누적 효과를 확인하는 방식이 유리하다.",
+      "categoryId": "money-habits",
+      "tier": "free",
+      "estimatedReadMinutes": 3,
+      "relatedCalculatorIds": ["calc-cut-spending"],
+      "template": {
+        "whoItsFor": "절약을 결심해도 오래 유지하지 못하는 사용자",
+        "keyPoints": [
+          "모든 소비를 줄이기보다 반복 소비부터 본다.",
+          "절약 금액을 따로 모아야 성과가 보인다.",
+          "습관 변경은 작게 시작할수록 지속 가능하다."
+        ],
+        "actions": [
+          "매주 반복되는 소비 한 가지를 고른다.",
+          "절약 예상 금액을 계산기에 입력해본다."
+        ],
+        "caution": "지나친 절약은 생활 만족도에 영향을 줄 수 있다."
+      }
+    }
+  ],
+  "calculators": [
+    {
+      "id": "calc-monthly-budget",
+      "slug": "monthly-budget",
+      "name": "월간 예산 나누기 계산기",
+      "tier": "free",
+      "inputs": [
+        "월 실수령액",
+        "월 고정비",
+        "목표 저축액"
+      ],
+      "outputs": [
+        "사용 가능 생활비",
+        "고정비 비중",
+        "저축 가능 비율"
+      ],
+      "caution": "결과는 참고용 추정치이며 실제 지출 패턴에 따라 달라질 수 있다."
+    },
+    {
+      "id": "calc-savings-goal",
+      "slug": "savings-goal",
+      "name": "목표저축 기간 계산기",
+      "tier": "plus",
+      "inputs": [
+        "목표 금액",
+        "현재 보유 금액",
+        "월 저축액"
+      ],
+      "outputs": [
+        "예상 달성 개월 수",
+        "달성 예상 시점"
+      ],
+      "caution": "이자와 예기치 못한 지출은 별도로 반영되지 않을 수 있다."
+    },
+    {
+      "id": "calc-emergency-fund",
+      "slug": "emergency-fund",
+      "name": "비상금 준비 계산기",
+      "tier": "plus",
+      "inputs": [
+        "월 필수지출",
+        "준비 개월 수"
+      ],
+      "outputs": [
+        "권장 비상금 목표액"
+      ],
+      "caution": "개인 상황과 가족 구성에 따라 적정 비상금 수준은 달라질 수 있다."
+    },
+    {
+      "id": "calc-loan-payment",
+      "slug": "loan-payment",
+      "name": "대출 월 상환액 계산기",
+      "tier": "free",
+      "inputs": [
+        "대출 원금",
+        "연 이자율",
+        "상환 기간"
+      ],
+      "outputs": [
+        "월 예상 상환액",
+        "총 상환액",
+        "총 이자 추정치"
+      ],
+      "caution": "실제 금융상품 조건과 수수료에 따라 결과가 달라질 수 있다."
+    },
+    {
+      "id": "calc-cut-spending",
+      "slug": "cut-spending",
+      "name": "소비 줄이기 효과 계산기",
+      "tier": "free",
+      "inputs": [
+        "줄일 소비 항목 금액",
+        "절약 빈도",
+        "기간"
+      ],
+      "outputs": [
+        "월 절약액",
+        "연 절약액",
+        "목표저축 전환 가능 금액"
+      ],
+      "caution": "절약 효과는 실제 생활 습관 변화에 따라 달라질 수 있다."
+    }
+  ],
+  "disclaimer": {
+    "content": "돈워리의 콘텐츠와 계산기 결과는 일반적인 생활 재무 정보 제공을 위한 참고 자료이며, 특정 상품 가입 권유나 투자 판단을 위한 자문이 아닙니다.",
+    "calculator": "모든 계산 결과는 입력값 기반의 단순 추정치로 실제 조건과 다를 수 있습니다.",
+    "prohibitedMessaging": [
+      "특정 종목 추천",
+      "매수/매도 지시",
+      "수익 보장 표현",
+      "과장된 절세/고수익 약속"
+    ]
+  }
+}

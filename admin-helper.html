@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="돈워리 content.js 편집기입니다. 현재 프로젝트의 data/content.js를 불러오거나 파일을 가져와 자료와 계산기 목록을 편집하고, 사이트 반영용 content.js를 생성할 수 있습니다."
+    />
+    <title>돈워리 | content.js 편집기</title>
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="section section-centered">
+        <div class="shell section-shell">
+          <div class="section-header" data-reveal>
+            <h1>content.js 편집기</h1>
+            <p>
+              이 화면은 HTML을 직접 수정하는 관리자가 아니라, 현재 사이트의
+              <code>data/content.js</code>를 편집하고 새 파일을 만드는 도구예요.
+            </p>
+          </div>
+
+          <section class="result-panel admin-helper-gate" data-admin-gate>
+            <div class="admin-helper-section-head">
+              <strong>1. 현재 데이터 불러오기</strong>
+              <p>
+                기존 사이트 내용을 수정하려면 먼저 현재
+                <code>content.js</code>를 불러오세요. 새로 시작할 경우에는 빈
+                상태로 항목을 추가할 수 있어요.
+              </p>
+            </div>
+
+            <div class="admin-helper-source-grid">
+              <button class="admin-helper-source-card" type="button" data-admin-load-site>
+                <strong>현재 사이트 데이터 불러오기</strong>
+                <p>현재 프로젝트의 <code>data/content.js</code>를 불러옵니다</p>
+              </button>
+
+              <label class="admin-helper-source-card admin-helper-file-card" for="helper-import">
+                <strong>파일에서 불러오기</strong>
+                <p>저장해둔 <code>content.js</code> 파일을 직접 선택해 불러옵니다</p>
+              </label>
+
+              <button class="admin-helper-source-card" type="button" data-admin-start-blank>
+                <strong>빈 상태로 새로 시작</strong>
+                <p>아무 항목도 없는 상태에서 resources 또는 calculators를 직접 추가합니다</p>
+              </button>
+            </div>
+
+            <p class="admin-helper-hint">
+              수정이 끝나면 <strong>사이트 반영용 content.js 만들기</strong>를 눌러 새 파일을 생성하세요.
+            </p>
+
+            <input id="helper-import" type="file" accept=".js" hidden data-admin-import />
+          </section>
+
+          <section data-admin-workspace hidden>
+            <div class="admin-helper-toolbar result-panel">
+              <div class="admin-helper-toolbar-copy">
+                <div class="badge-row">
+                  <span class="type-badge admin-helper-mode-badge" data-admin-mode-badge>현재 데이터 편집 중</span>
+                </div>
+                <strong data-admin-mode-title>현재 데이터 편집 중</strong>
+                <p data-admin-mode-description>
+                  현재 프로젝트의 <code>data/content.js</code>를 기준으로 목록과 입력 폼이 채워졌어요.
+                </p>
+              </div>
+              <div class="admin-helper-toolbar-actions">
+                <button class="button button-cta button-small" type="button" data-admin-download>
+                  사이트 반영용 content.js 만들기
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-helper-layout admin-helper-layout-app">
+              <aside class="result-panel admin-helper-sidebar">
+                <div class="admin-helper-section-head">
+                  <strong>2. 목록 확인</strong>
+                  <p>resources와 calculators를 나눠 보고, 수정할 항목을 선택하세요.</p>
+                  <div class="filter-tabs admin-helper-type-tabs" role="tablist">
+                    <button class="filter-tab is-active" type="button" aria-selected="true" data-admin-kind="resource">resources</button>
+                    <button class="filter-tab" type="button" aria-selected="false" data-admin-kind="calculator">calculators</button>
+                  </div>
+                </div>
+
+                <div class="admin-helper-list-actions">
+                  <button class="button button-ghost button-small" type="button" data-admin-create>새 항목 추가</button>
+                </div>
+
+                <div class="admin-helper-list-wrap">
+                  <div class="admin-helper-list" data-admin-list></div>
+                </div>
+              </aside>
+
+              <section class="admin-helper-main">
+                <div class="admin-helper-editor-grid">
+                  <form class="result-panel admin-helper-form" data-admin-form>
+                    <div class="admin-helper-section-head">
+                      <strong data-admin-form-title>3. 수정 / 추가</strong>
+                      <div class="admin-helper-inline-actions">
+                        <button class="button button-ghost button-small" type="button" data-admin-reset>입력 초기화</button>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="helper-title">제목</label>
+                      <input class="field" id="helper-title" name="title" type="text" placeholder="제목을 입력해 주세요" />
+                    </div>
+
+                    <div class="field-group">
+                      <label for="helper-category">카테고리</label>
+                      <input class="field" id="helper-category" name="category" type="text" list="helper-categories" placeholder="카테고리를 입력해 주세요" />
+                      <datalist id="helper-categories"></datalist>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="helper-image">이미지 경로</label>
+                      <input class="field" id="helper-image" name="image" type="text" placeholder="예: assets/media/sample.webp" />
+                    </div>
+
+                    <div class="field-group">
+                      <label for="helper-link">링크</label>
+                      <input class="field" id="helper-link" name="link" type="text" placeholder="자료 링크 또는 계산기 페이지 링크를 입력해 주세요" />
+                    </div>
+
+                    <div class="admin-helper-field-grid">
+                      <div class="field-group">
+                        <label for="helper-status">상태</label>
+                        <select class="field" id="helper-status" name="status">
+                          <option value="free">무료</option>
+                          <option value="paid">유료</option>
+                        </select>
+                      </div>
+
+                      <div class="field-group">
+                        <label for="helper-visibility">공개 상태</label>
+                        <select class="field" id="helper-visibility" name="visibility">
+                          <option value="draft">draft</option>
+                          <option value="scheduled">scheduled</option>
+                          <option value="published">published</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="helper-publish-at">공개 예정일</label>
+                      <input class="field" id="helper-publish-at" name="publishAt" type="datetime-local" />
+                      <p class="field-help">
+                        scheduled일 때만 필요해요. 민감한 링크는 scheduled보다 draft가 더 안전해요.
+                      </p>
+                    </div>
+
+                    <div class="admin-helper-form-actions">
+                      <button class="button button-cta" type="submit">항목 저장</button>
+                      <button class="button button-basic" type="button" data-admin-delete>항목 삭제</button>
+                    </div>
+                  </form>
+
+                  <section class="result-panel admin-helper-preview">
+                    <div class="admin-helper-section-head">
+                      <strong>4. 미리보기 확인</strong>
+                      <p>저장 전 카드 형태가 어떻게 보일지 바로 확인할 수 있어요.</p>
+                    </div>
+                    <div data-admin-preview></div>
+                  </section>
+                </div>
+
+                <section class="result-panel admin-helper-output">
+                  <div class="admin-helper-section-head">
+                    <strong>5. 사이트 반영용 content.js 만들기</strong>
+                    <div class="admin-helper-inline-actions">
+                      <button class="button button-ghost button-small" type="button" data-admin-copy>코드 복사</button>
+                    </div>
+                  </div>
+                  <p class="admin-helper-hint">
+                    아래 내용을 확인한 뒤 내려받은 파일로 프로젝트의
+                    <code>data/content.js</code>를 교체하면 사이트에 반영할 수 있어요.
+                  </p>
+                  <textarea class="field admin-helper-textarea" data-admin-output readonly></textarea>
+                </section>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="data/content.js"></script>
+    <script src="assets/js/admin-helper.js"></script>
+    <script src="assets/js/animations.js" defer></script>
+  </body>
+</html>
